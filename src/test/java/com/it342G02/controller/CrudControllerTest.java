@@ -28,4 +28,17 @@ class CrudControllerTest {
                 .andExpect(jsonPath("$[0].userId").value(1))
                 .andExpect(jsonPath("$[0].username").value("mira"));
     }
+
+    @Test
+    void healthRoutesReturnOk() throws Exception {
+        MockMvc mockMvc = MockMvcBuilders.standaloneSetup(new HealthController()).build();
+
+        mockMvc.perform(get("/"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.status").value("UP"));
+
+        mockMvc.perform(get("/health"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.service").value("toownspace"));
+    }
 }

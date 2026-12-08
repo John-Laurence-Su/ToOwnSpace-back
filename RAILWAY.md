@@ -13,6 +13,6 @@
    ```
 
    Replace `MySQL` with the exact name of the database service in Railway.
-4. Railway supplies `PORT`; the application listens on that port automatically. No public port or local database URL needs to be configured manually.
+4. Railway supplies `PORT`; the application listens on that port automatically. No public port or local database URL needs to be configured manually. The domain root (`/`) and `/health` return a small status response and can be used as HTTP checks.
 
 The Railway profile requires the MySQL variables above and will not fall back to a local database. If any are missing, check the app service's variable references. The MySQL credentials are read from environment variables; do not commit production credentials to `application.properties`.
